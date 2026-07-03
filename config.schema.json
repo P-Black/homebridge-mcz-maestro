@@ -1,0 +1,204 @@
+{
+  "pluginAlias": "MCZMaestro",
+  "pluginType": "platform",
+  "singular": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "MCZMaestro"
+      },
+      "server": {
+        "title": "MCZ server",
+        "type": "string",
+        "default": "http://app.mcz.it:9000"
+      },
+      "pollInterval": {
+        "title": "Polling interval seconds",
+        "type": "integer",
+        "default": 30,
+        "minimum": 10
+      },
+      "debug": {
+        "title": "Debug logging",
+        "type": "boolean",
+        "default": false,
+        "description": "Enable detailed MCZ protocol and telemetry logging."
+      },
+      "stoves": {
+        "title": "Stoves",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Display name",
+              "type": "string"
+            },
+            "serialNumber": {
+              "title": "Serial number",
+              "type": "string"
+            },
+            "macAddress": {
+              "title": "WiFi module MAC address",
+              "type": "string"
+            },
+            "model": {
+              "title": "Model",
+              "type": "string"
+            },
+            "server": {
+              "title": "Override server",
+              "type": "string"
+            },
+            "pollInterval": {
+              "title": "Override polling interval",
+              "type": "integer"
+            },
+            "minTemperature": {
+              "title": "Minimum target temperature",
+              "type": "number",
+              "default": 5
+            },
+            "maxTemperature": {
+              "title": "Maximum target temperature",
+              "type": "number",
+              "default": 35
+            },
+            "defaultTargetTemperature": {
+              "title": "Default target temperature",
+              "type": "number",
+              "default": 20
+            },
+            "debug": {
+              "title": "Debug logging override",
+              "type": "boolean",
+              "description": "Override debug logging for this stove."
+            },
+            "features": {
+              "title": "HomeKit features",
+              "type": "object",
+              "properties": {
+                "eco": {
+                  "title": "Eco Stop switch",
+                  "type": "boolean",
+                  "default": true
+                },
+                "silent": {
+                  "title": "Silent switch",
+                  "type": "boolean",
+                  "default": true
+                },
+                "ambientFan": {
+                  "title": "Ambient fan",
+                  "type": "boolean",
+                  "default": true
+                },
+                "ductedFan1": {
+                  "title": "Ducted fan 1",
+                  "type": "boolean",
+                  "default": true
+                },
+                "ductedFan2": {
+                  "title": "Ducted fan 2",
+                  "type": "boolean",
+                  "default": false
+                },
+                "powerLevel": {
+                  "title": "Power level control",
+                  "type": "boolean",
+                  "default": true
+                },
+                "alarmReset": {
+                  "title": "Alarm reset switch",
+                  "type": "boolean",
+                  "default": false
+                },
+                "activeSensor": {
+                  "title": "Active status sensor",
+                  "type": "boolean",
+                  "default": false
+                },
+                "errorSensor": {
+                  "title": "Fault status sensor",
+                  "type": "boolean",
+                  "default": false
+                },
+                "labels": {
+                  "title": "Custom labels",
+                  "type": "object",
+                  "properties": {
+                    "power": {
+                      "type": "string"
+                    },
+                    "eco": {
+                      "type": "string"
+                    },
+                    "silent": {
+                      "type": "string"
+                    },
+                    "ambientFan": {
+                      "type": "string"
+                    },
+                    "ductedFan1": {
+                      "type": "string"
+                    },
+                    "ductedFan2": {
+                      "type": "string"
+                    },
+                    "powerLevel": {
+                      "type": "string"
+                    },
+                    "alarmReset": {
+                      "type": "string"
+                    },
+                    "ambientFanAuto": {
+                      "type": "string"
+                    },
+                    "ductedFan1Auto": {
+                      "type": "string"
+                    },
+                    "automaticMode": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "ambientFanAuto": {
+                  "title": "Ambient fan automatic mode switch",
+                  "type": "boolean",
+                  "default": true
+                },
+                "ductedFan1Auto": {
+                  "title": "Ducted fan 1 automatic mode switch",
+                  "type": "boolean",
+                  "default": true
+                },
+                "automaticMode": {
+                  "title": "Automatic/manual mode switch",
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            },
+            "maxCurrentTemperature": {
+              "title": "Maximum current temperature",
+              "type": "number",
+              "default": 130,
+              "description": "Upper plausibility limit for reported current temperature."
+            }
+          },
+          "required": [
+            "name",
+            "serialNumber",
+            "macAddress"
+          ]
+        }
+      }
+    },
+    "required": [
+      "stoves"
+    ]
+  }
+}

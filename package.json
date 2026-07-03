@@ -1,0 +1,54 @@
+{
+  "name": "homebridge-mcz-maestro",
+  "version": "0.3.0",
+  "description": "Homebridge plugin for MCZ Maestro pellet stoves using the MCZ Cloud Socket.IO interface",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Patrick Schwarz",
+  "homepage": "https://github.com/P-Back/homebridge-mcz-maestro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/P-Back/homebridge-mcz-maestro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/P-Back/homebridge-mcz-maestro/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "mcz",
+    "maestro",
+    "pellet",
+    "pellet-stove",
+    "stove",
+    "fireplace",
+    "heating",
+    "homekit"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "homebridge": ">=1.6.0"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.5"
+  },
+  "peerDependencies": {
+    "homebridge": ">=1.6.0"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "pack:local": "npm pack",
+    "lint:smoke": "node -c index.js && node -c lib/mcz-client.js && node -c lib/parser.js && node -c lib/commands.js"
+  },
+  "homebridge": {
+    "pluginAlias": "MCZMaestro",
+    "pluginType": "platform"
+  }
+}
